@@ -279,3 +279,39 @@ $$('.short-preview').forEach(link=>{
     dialog.addEventListener('close',()=>frame.remove(),{once:true});
   });
 });
+
+// A single shared counter covers all sections. Ignore previews and cloned sites.
+async function showVisitors(){
+  const widget=$('#visitors');
+  if(!widget || location.origin!=='https://bowornpem.github.io' ||
+     !/^\/boworn-portfolio\/(index\.html)?$/.test(location.pathname))return;
+
+  const marker='boworn-portfolio:counted';
+  const url=new URL('https://counterapi.com/api/bowornpem.github.io/view/boworn-portfolio?unique=true');
+  // A repeat visit on this browser only needs the latest total.
+  try{
+    if(localStorage.getItem(marker))url.searchParams.set('readOnly','true');
+  }catch{ /* The service can still filter repeat visits without local storage. */ }
+
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),6500);
+  try{
+    const response=await fetch(url,{
+      credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal
+    });
+    if(!response.ok)return;
+    const {value}=await response.json();
+    if(!/^\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value)))return;
+    $('#visitor-total').textContent=Number(value).toLocaleString('en-US');
+    widget.hidden=false;
+    if(!url.searchParams.has('readOnly')){
+      try{localStorage.setItem(marker,'1')}catch{ /* Storage may be blocked. */ }
+    }
+  }catch{
+    // Leave the footer intact when the service is blocked or offline.
+  }finally{
+    clearTimeout(timeout);
+  }
+}
+if(document.visibilityState==='visible')showVisitors();
+else document.addEventListener('visibilitychange',showVisitors,{once:true});

@@ -30,3 +30,9 @@ Keep paths relative to the project root. Match each project card’s `data-proje
 ## Deployment
 
 GitHub Pages serves the root of the `main` branch. Changes pushed to that branch update the public site. The font licenses are in `fonts/`.
+
+## Visitors
+
+The footer shows an estimated cumulative visitor count starting on 17 December 2026. Only the published portfolio requests the shared total from [CounterAPI](https://counterapi.com/) in unique mode. The service receives a web request with a fixed counter name. The site omits cookies and referrer information and supplies no visitor ID. A local flag lets repeat visits read the total without incrementing it.
+
+The figure can vary with browser, network and privacy settings. The counter stays hidden in local previews and when the service is unavailable. If moving the site, adjust the production address in `showVisitors` and keep the same counter name to preserve the total.
