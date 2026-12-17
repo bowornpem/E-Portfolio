@@ -280,38 +280,52 @@ $$('.short-preview').forEach(link=>{
   });
 });
 
-// A single shared counter covers all sections. Ignore previews and cloned sites.
+// The published site shares one total. Local previews never change it.
 async function showVisitors(){
   const widget=$('#visitors');
   if(!widget || location.origin!=='https://bowornpem.github.io' ||
      !/^\/boworn-portfolio\/(index\.html)?$/.test(location.pathname))return;
 
-  const marker='boworn-portfolio:counted';
-  const url=new URL('https://counterapi.com/api/bowornpem.github.io/view/boworn-portfolio?unique=true');
-  // A repeat visit on this browser only needs the latest total.
-  try{
-    if(localStorage.getItem(marker))url.searchParams.set('readOnly','true');
-  }catch{ /* The service can still filter repeat visits without local storage. */ }
-
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),6500);
-  try{
-    const response=await fetch(url,{
-      credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal
-    });
-    if(!response.ok)return;
-    const {value}=await response.json();
-    if(!/^\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value)))return;
-    $('#visitor-total').textContent=Number(value).toLocaleString('en-US');
+  const key='bp_8d6bd68870ad49e0961153e8';
+  const marker='boworn-portfolio:visitors:'+key;
+  const description=widget.title;
+  const valid=n=>/^\d+$/.test(String(n)) && Number.isSafeInteger(Number(n)) && Number(n)>0;
+  function display(total,cached){
+    $('#visitor-total').textContent=Number(total).toLocaleString('en-US');
+    widget.title=cached?'Last known visitor count':description;
     widget.hidden=false;
-    if(!url.searchParams.has('readOnly')){
-      try{localStorage.setItem(marker,'1')}catch{ /* Storage may be blocked. */ }
-    }
-  }catch{
-    // Leave the footer intact when the service is blocked or offline.
-  }finally{
-    clearTimeout(timeout);
   }
+
+  async function update(){
+    // This number also serves as the counted flag. No visitor ID is generated.
+    let previous,action='get';
+    try{
+      previous=localStorage.getItem(marker);
+      if(!previous)action='hit';
+    }catch{ /* Read only when the browser blocks storage. */ }
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),9000);
+    try{
+      const res=await fetch('https://countapi.mileshilliard.com/api/v1/'+action+'/'+key,{
+        credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal
+      });
+      if(!res.ok)throw new Error('Counter unavailable');
+      const {value}=await res.json();
+      if(!valid(value))throw new Error('Invalid count');
+      display(value,false);
+      try{localStorage.setItem(marker,String(value))}catch{ /* Read only. */ }
+    }catch{
+      if(valid(previous))display(previous,true);
+    }finally{
+      clearTimeout(timeout);
+    }
+  }
+
+  // Two tabs opened at once should not both register the first visit.
+  if(navigator.locks){
+    try{await navigator.locks.request(marker,update);return}catch{ /* Locks may be disabled. */ }
+  }
+  await update();
 }
 if(document.visibilityState==='visible')showVisitors();
 else document.addEventListener('visibilitychange',showVisitors,{once:true});

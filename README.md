@@ -33,6 +33,8 @@ GitHub Pages serves the root of the `main` branch. Changes pushed to that branch
 
 ## Visitors
 
-The footer shows an estimated cumulative visitor count starting on 17 December 2026. Only the published portfolio requests the shared total from [CounterAPI](https://counterapi.com/) in unique mode. The service receives a web request with a fixed counter name. The site omits cookies and referrer information and supplies no visitor ID. A local flag lets repeat visits read the total without incrementing it.
+The footer estimates visitors from 17 December 2026 onward. Each browser profile adds one visit to a shared [CountAPI](https://countapi.mileshilliard.com/) counter on its first successful visit. The last known total is saved locally so repeat visits only read the current count. A new browser or cleared site storage can count again. Browsers that block storage only read the total.
 
-The figure can vary with browser, network and privacy settings. The counter stays hidden in local previews and when the service is unavailable. If moving the site, adjust the production address in `showVisitors` and keep the same counter name to preserve the total.
+Only the published site makes the request. It uses a fixed public counter key, omits cookies and referrer information, and sends no visitor ID. The total is public and can be changed by others. Use it as an estimate. If the service is unavailable, the footer uses the last known count or hides the counter when none is available.
+
+If moving the site, update the production address in `showVisitors` and keep the same public key to preserve the total.
