@@ -1,6 +1,6 @@
 # Boworn Pemboon
 
-[View the portfolio](https://bowornpem.github.io/boworn-portfolio/)
+[View the portfolio](https://bowornpem.github.io/E-Portfolio/)
 
 Learning design, corporate training and education projects in Thailand. This portfolio includes project case studies, a searchable course catalog, articles, videos, workshop photos and certificates.
 
@@ -37,4 +37,4 @@ The footer estimates visitors from 17 December 2026 onward. Each browser profile
 
 Only the published site makes the request. It uses a fixed public counter key, omits cookies and referrer information, and sends no visitor ID. The total is public and can be changed by others. Use it as an estimate. If the service is unavailable, the footer uses the last known count or hides the counter when none is available.
 
-If moving the site, update the production address in `showVisitors` and keep the same public key to preserve the total.
+If the repository is renamed again, update the link above, the production path in `showVisitors` and the fallback course link in `index.html`. Keep the counter key and browser storage key unchanged to preserve the total and avoid counting returning browsers again.

@@ -284,8 +284,9 @@ $$('.short-preview').forEach(link=>{
 async function showVisitors(){
   const widget=$('#visitors');
   if(!widget || location.origin!=='https://bowornpem.github.io' ||
-     !/^\/boworn-portfolio\/(index\.html)?$/.test(location.pathname))return;
+     !/^\/E-Portfolio\/(index\.html)?$/.test(location.pathname))return;
 
+  // Keep both keys stable across repository renames to preserve the total and repeat-visit flag.
   const key='bp_8d6bd68870ad49e0961153e8';
   const marker='boworn-portfolio:visitors:'+key;
   const description=widget.title;
