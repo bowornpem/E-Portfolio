@@ -1,2 +1,32 @@
-# boworn-portfolio
-Boworn Pemboon’s portfolio of learning design, corporate training and education projects.
+# Boworn Pemboon
+
+[View the portfolio](https://bowornpem.github.io/boworn-portfolio/)
+
+Learning design, corporate training and education projects in Thailand. This portfolio includes project case studies, a searchable course catalog, articles, videos, workshop photos and certificates.
+
+## Local preview
+
+Run this command at the repository root with Python 3 installed.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local preview](http://127.0.0.1:8000/). No dependency installation or build step is needed.
+
+## Editing
+
+| File | Contents |
+| --- | --- |
+| `index.html` | Page sections, project cards, work experience, workshop captions and contact details |
+| `portfolio.css` | Typography, layout and responsive styles |
+| `portfolio.js` | Project case studies, gallery, navigation, search and filters |
+| `catalog.js` | Course titles, descriptions, dates, topics and links |
+| `images/`, `article-covers/`, `courses/` | Photos and cover images |
+| `certificates/`, `Boworn_Pemboon_Resume.pdf` | Downloadable PDFs |
+
+Keep paths relative to the project root. Match each project card’s `data-project` number to its entry in the `cases` array, starting at zero. Keep the same image paths in the home slideshow and workshop gallery so the captions stay paired with the right photos.
+
+## Deployment
+
+GitHub Pages serves the root of the `main` branch. Changes pushed to that branch update the public site. The font licenses are in `fonts/`.
