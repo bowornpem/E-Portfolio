@@ -45,6 +45,10 @@ const cases = [
     org:'Exdream Spirit · Program coordination', title:'CodeMonkey in Thai schools',
     brief:'Schools could reserve a license without a student ever signing in. The project team needed to see which classes were actually ready to start coding.',
     work:'I reconciled school sign-ups, DCC registrations and CodeMonkey activity reports in Google Sheets. I separated reservations from activations, flagged unmatched records and showed teachers how to confirm student access. When a verification outage interrupted onboarding, I coordinated revised deadlines and reminders.',
+    dashboard:{
+      description:'I prepared the dashboard data and kept it up to date. I worked with the developers to make sure the figures teachers saw matched the latest reports. I also suggested interface changes to help teachers with different levels of technical experience track their students’ progress.',
+      url:'http://43.210.174.202/progress/'
+    },
     result:'The nationwide program added 1,400+ licenses in its first 87 days. By December 2026, the cumulative count had risen from 557 to over 2,000 against a goal of 5,000. The dashboard helped the team identify which schools still needed support.'
   },
   {
@@ -120,8 +124,13 @@ dialog.addEventListener('click',e=>{
 });
 $$('[data-project]').forEach(button=>button.onclick=()=>{
   const project=cases[button.dataset.project];
+  const {dashboard}=project;
+  const dashboardSection=dashboard?
+    '<section><h3>Dashboard data and UI feedback</h3><p>'+safe(dashboard.description)+'</p>'+
+    '<a class="pill primary" href="'+safe(dashboard.url)+'" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">View dashboard <span aria-hidden="true">↗</span></a></section>':'';
   modal('<span class="kicker">'+safe(project.org)+'</span><h2 id="detail-title">'+safe(project.title)+'</h2>'+
     '<h3>The challenge</h3><p>'+safe(project.brief)+'</p><h3>My role</h3><p>'+safe(project.work)+'</p>'+
+    dashboardSection+
     '<h3>What changed</h3><p>'+safe(project.result)+'</p>'+
     (project.link?'<a class="pill primary" href="'+project.link+'">'+project.label+'</a>':''));
 });
